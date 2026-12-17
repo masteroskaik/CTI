@@ -12,7 +12,7 @@ from app.config import get_settings
 from app.security import hash_password
 
 DEMO_USERS = [
-    ("admin.demo@cti.local", "Admin Démo", "admin"),
+    ("admin.demo@cti.local", "Admin", "admin"),
     ("cti.demo@cti.local", "Analyste CTI Démo", "cti_analyst"),
     ("soc.demo@cti.local", "Analyste SOC Démo", "soc_analyst"),
     ("rssi.demo@cti.local", "RSSI Démo", "ciso"),
@@ -52,6 +52,8 @@ def main() -> int:
             for email, name, role in DEMO_USERS:
                 if _create(conn, email, name, s.demo_password, role):
                     created.append(f"{email} ({role})")
+            # Ancien libellé du compte administrateur de démonstration : renommé sur les bases déjà créées.
+            conn.execute("UPDATE users SET full_name = 'Admin' WHERE lower(email) = 'admin.demo@cti.local' AND full_name = 'Admin Démo'")
     print("Comptes créés : " + ", ".join(created) if created else "Aucun compte à créer.")
     return 0
 

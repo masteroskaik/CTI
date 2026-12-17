@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/masteroskaik/CTI/workflows/ci.yml"><img alt="CI" src="https://github.com/masteroskaik/CTI/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/TON_COMPTE/cti-platform/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/TON_COMPTE/cti-platform/actions/workflows/ci.yml/badge.svg"></a>
   <img alt="Python" src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white">
   <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-backend-009688?logo=fastapi&logoColor=white">
   <img alt="React" src="https://img.shields.io/badge/React-frontend-61DAFB?logo=react&logoColor=black">
@@ -135,7 +135,7 @@ Un jeu de **19 questions de référence** (réponses sourcées, refus attendus, 
 Prérequis : Docker, Node.js 22 (ou 20.19 minimum), Python 3.
 
 ```bash
-git clone https://github.com/masteroskaik/CTI.git
+git clone https://github.com/TON_COMPTE/cti-platform.git
 cd cti-platform
 cp .env.example .env
 ```
@@ -227,7 +227,7 @@ backend/
 frontend/           application React (Vite)
 infra/              TheHive 5 pour la démonstration
 scripts/            sauvegarde et restauration
-docs/               déploiement, sécurité, scénario de démonstration
+docs/               images/
 .github/workflows/  ci.yml, collect.yml, backup.yml
 render.yaml         déploiement du backend
 ```
@@ -243,5 +243,6 @@ render.yaml         déploiement du backend
 ## Contexte
 
 Projet de fin d'études réalisé à l'**École Nationale d'Informatique (ENI)**.
-Auteur : RAZAFIMAHATRATRA Livanirina Bernardin · Encadreur : [Nom] · Année universitaire : 2025-2026
+Auteur : RAZAFIMAHATRATRA Livanirina Bernardin · Encadreur :  · Année universitaire : 2025/2026
+
 

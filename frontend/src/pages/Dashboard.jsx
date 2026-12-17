@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { api } from "../api";
 import { useAuth } from "../auth";
-import { BarList, EmptyState, ErrorNote, formatNumber, Loading, ScoreChip, Sparkbars, StatusBadge, TACTIC_LABELS, timeAgo } from "../ui";
+import { BarList, CountUp, EmptyState, ErrorNote, formatNumber, Loading, ScoreChip, Sparkbars, StatusBadge, TACTIC_LABELS, timeAgo } from "../ui";
 
 const SEV = { critical: "Critique", high: "Élevée", medium: "Moyenne", low: "Faible", none: "Non évaluée" };
 const order = ["critical", "high", "medium", "low", "none"];
@@ -24,10 +24,10 @@ export default function Dashboard() {
       <div className="page-head"><div><h1>Bonjour {user.full_name.split(" ")[0]}</h1><p>Ce qui demande votre attention, classé par score de risque.</p></div></div>
 
       <div className="ledger">
-        <div><div className="fig signal">{formatNumber(counts.open_alerts)}</div><div className="lbl">alertes ouvertes{d.mean_open_alert_score != null && ` · score moyen ${d.mean_open_alert_score}`}</div></div>
-        <div><div className="fig">{formatNumber(counts.kev)}</div><div className="lbl">vulnérabilités activement exploitées sur {formatNumber(counts.vulnerabilities)}</div></div>
-        <div><div className="fig">{formatNumber(counts.iocs)}</div><div className="lbl">indicateurs actifs</div></div>
-        <div><div className="fig">{formatNumber(d.exposed_assets_at_risk)}</div><div className="lbl">actifs exposés avec une alerte ouverte</div></div>
+        <div><div className="fig signal"><CountUp value={counts.open_alerts} /></div><div className="lbl">alertes ouvertes{d.mean_open_alert_score != null && ` · score moyen ${d.mean_open_alert_score}`}</div></div>
+        <div><div className="fig"><CountUp value={counts.kev} /></div><div className="lbl">vulnérabilités activement exploitées sur {formatNumber(counts.vulnerabilities)}</div></div>
+        <div><div className="fig"><CountUp value={counts.iocs} /></div><div className="lbl">indicateurs actifs</div></div>
+        <div><div className="fig"><CountUp value={d.exposed_assets_at_risk} /></div><div className="lbl">actifs exposés avec une alerte ouverte</div></div>
       </div>
 
       {empty ? (

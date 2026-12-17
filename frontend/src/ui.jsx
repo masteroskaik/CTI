@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 
 const dateFmt = new Intl.DateTimeFormat("fr-FR", { dateStyle: "medium", timeStyle: "short" });
@@ -114,11 +114,37 @@ export function ErrorNote({ error }) {
 
 export function Loading({ label = "Chargement…" }) {
   return (
-    <div className="loading" role="status">
-      <span className="spinner" aria-hidden="true" />
-      {label}
+    <div role="status">
+      <div className="loading">
+        <span className="spinner" aria-hidden="true" />
+        {label}
+      </div>
+      <div className="skeleton" aria-hidden="true"><i /><i /><i /></div>
     </div>
   );
+}
+
+/** Nombre qui monte jusqu'à sa valeur (respecte « mouvement réduit »). */
+export function CountUp({ value, duration = 900 }) {
+  const target = Number(value) || 0;
+  const [shown, setShown] = useState(0);
+  const raf = useRef(0);
+  useEffect(() => {
+    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || target === 0) {
+      setShown(target);
+      return undefined;
+    }
+    const start = performance.now();
+    const tick = (now) => {
+      const t = Math.min(1, (now - start) / duration);
+      setShown(Math.round(target * (1 - (1 - t) ** 3)));
+      if (t < 1) raf.current = requestAnimationFrame(tick);
+    };
+    raf.current = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf.current);
+  }, [target, duration]);
+  return <>{formatNumber(shown)}</>;
 }
 
 export function EmptyState({ title, children }) {
