@@ -135,7 +135,7 @@ Un jeu de **19 questions de référence** (réponses sourcées, refus attendus, 
 Prérequis : Docker, Node.js 22 (ou 20.19 minimum), Python 3.
 
 ```bash
-git clone https://github.com/TON_COMPTE/cti-platform.git
+git clone https://github.com/masteroskaik/CTI.git
 cd cti-platform
 cp .env.example .env
 ```
