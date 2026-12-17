@@ -192,7 +192,6 @@ Toute la configuration passe par des variables d'environnement (modèle comment�
 - Audit des dépendances (`pip-audit`, `npm audit`) sans vulnérabilité connue ; analyse statique du code avec `bandit`.
 - Démarrage refusé si le secret de signature est absent ou trop faible ; documentation interactive désactivée en production par défaut.
 
-Détail des mesures et limites connues : [`docs/securite.md`](docs/securite.md).
 
 ### Droits par rôle
 
@@ -231,15 +230,6 @@ docs/               images/
 .github/workflows/  ci.yml, collect.yml, backup.yml
 render.yaml         déploiement du backend
 ```
-
-## Documentation
-
-| Document | Contenu |
-|---|---|
-| [`docs/deploiement.md`](docs/deploiement.md) | Mise en ligne pas à pas, de GitHub à la validation finale |
-| [`docs/securite.md`](docs/securite.md) | Mesures de sécurité et limites |
-| [`docs/scenario-demo.md`](docs/scenario-demo.md) | Scénario de démonstration lié aux critères du cahier des charges |
-
 ## Contexte
 
 Projet de fin d'études réalisé à l'**École Nationale d'Informatique (ENI)**.
